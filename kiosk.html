@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>BetterGym — Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #12151A;
+      --bg-secondary: #1A1D24;
+      --text: #FFFFFF;
+      --text-muted: #A1A1A1;
+      --accent: #2196F3;
+      --accent-hover: #42A5F5;
+      --accent-gradient: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+      --border: rgba(255, 255, 255, 0.1);
+      --card-bg: rgba(26, 29, 36, 0.8);
+      --selected: rgba(33, 150, 243, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 1200px at 70% 10%, rgba(33,150,243,0.15), transparent 60%) no-repeat, var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      touch-action: manipulation;
+    }
+
+    .language-switcher {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      z-index: 200;
+      display: flex;
+      gap: 8px;
+      background: rgba(18, 21, 26, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .lang-btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-gradient);
+      color: white;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .kiosk-scale {
+      transform: scale(0.8);
+      transform-origin: top center;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .kiosk-scale {
+        transform: scale(1);
+      }
+    }
+
+    .header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 21, 26, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      padding: 24px 0;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 21, 26, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .tab {
+      padding: 18px 40px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      min-height: 64px;
+      touch-action: manipulation;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .tab::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-gradient);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .tab:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+    }
+
+    .tab.active {
+      color: white;
+      background: var(--accent-gradient);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(33, 150, 243, 0.4), 0 0 0 4px rgba(33, 150, 243, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .tab.active::before {
+      left: 0;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 48px 0;
+      display: none;
+    }
+
+    .content.active {
+      display: block;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+      justify-items: center;
+    }
+
+    .card-flip-container {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 320px;
+      height: 400px;
+    }
+
+    .product-card, .service-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .product-card.flipped, .service-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(33, 150, 243, 0.15) 0%, rgba(26, 29, 36, 0.95) 100%);
+      border-color: var(--accent);
+    }
+
+    .product-card:not(.flipped):hover .card-front,
+    .service-card:not(.flipped):hover .card-front {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(33, 150, 243, 0.3);
+    }
+
+    .product-icon {
+      width: 180px;
+      height: 180px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .product-icon img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .service-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .product-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      color: var(--text);
+    }
+
+    .product-description {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 24px 0;
+      line-height: 1.5;
+    }
+
+    .product-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .card-qr-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .card-qr-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .card-qr-code {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    .card-qr-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .report-issue-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .report-issue-container.show-other .issue-options {
+      display: none;
+    }
+
+    .report-issue-container.show-other .issue-block[data-issue="other"] {
+      display: none;
+    }
+
+    .report-title {
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 24px 0;
+      color: var(--text);
+    }
+
+    .report-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .issue-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      flex: 0 0 auto;
+    }
+
+    .issue-block {
+      width: 100%;
+    }
+
+    .issue-block.hidden {
+      display: none;
+    }
+
+    .issue-option {
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .issue-checkbox {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .issue-option-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      height: 100%;
+      min-height: 90px;
+    }
+
+    .issue-option:hover .issue-option-content {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(33, 150, 243, 0.2);
+    }
+
+    .issue-checkbox:checked + .issue-option-content {
+      border-color: var(--accent);
+      background: var(--selected);
+      box-shadow: 0 4px 16px rgba(33, 150, 243, 0.3);
+    }
+
+    .issue-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(33, 150, 243, 0.1);
+      border-radius: 12px;
+    }
+
+    .issue-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+      line-height: 1.3;
+    }
+
+    .other-issue-instructions {
+      display: none;
+      padding: 20px;
+      background: var(--card-bg);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .report-issue-container.show-other .other-issue-instructions {
+      display: block;
+    }
+
+    .other-issue-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 12px 0;
+    }
+
+    .other-issue-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 0 0 16px 0;
+    }
+
+    .other-issue-qr {
+      display: inline-block;
+      background: white;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .other-issue-qr img {
+      display: block;
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+    }
+
+    .report-submit {
+      align-self: center;
+      min-width: 280px;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 20px 56px;
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(33, 150, 243, 0.3);
+      touch-action: manipulation;
+    }
+
+    .report-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(33, 150, 243, 0.4);
+    }
+
+    .report-submit:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    }
+
+    .report-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .report-issue-container.show-other .report-submit {
+      display: none;
+    }
+
+    .report-footer {
+      display: none;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .report-issue-container.show-other .report-footer {
+      display: flex;
+    }
+
+    .report-back {
+      min-width: 280px;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 20px 56px;
+      background: var(--border);
+      color: var(--text);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(33, 150, 243, 0.3);
+      touch-action: manipulation;
+    }
+
+    .report-back:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(33, 150, 243, 0.4);
+    }
+
+    .report-back:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    }
+
+    .report-success {
+      text-align: center;
+      padding: 48px 32px;
+      background: var(--card-bg);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      margin-top: 32px;
+      display: none;
+    }
+
+    .report-success.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .report-success p {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .tabs {
+        gap: 8px;
+        padding: 16px 0;
+      }
+
+      .tab {
+        padding: 14px 24px;
+        font-size: 16px;
+        min-height: 56px;
+      }
+
+      .language-switcher {
+        top: 16px;
+        right: 16px;
+      }
+
+      .card-flip-container {
+        max-width: 100%;
+      }
+
+      .report-issue-container {
+        padding: 16px;
+      }
+
+      .report-title {
+        font-size: 22px;
+        margin-bottom: 24px;
+      }
+
+      .issue-options {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .issue-option-content {
+        padding: 16px;
+        min-height: 80px;
+      }
+
+      .issue-icon {
+        font-size: 32px;
+        width: 50px;
+        height: 50px;
+      }
+
+      .issue-text {
+        font-size: 16px;
+      }
+
+      .other-issue-instructions {
+        padding: 16px;
+      }
+
+      .other-issue-title {
+        font-size: 18px;
+      }
+
+      .other-issue-text {
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .other-issue-qr img {
+        width: 150px;
+        height: 150px;
+      }
+
+      .report-submit,
+      .report-back {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="language-switcher" id="languageSwitcher"></div>
+  <div class="kiosk-scale">
+    <div class="header">
+      <h1 id="headerTitle"></h1>
+    </div>
+
+    <div class="container">
+      <div class="tabs" id="tabs"></div>
+      <div id="contentRoot"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script type="module">
+    const state = {
+      config: null,
+      gym: null,
+      language: 'en',
+      activeTab: null,
+      paymentModule: null,
+    };
+
+    const tabsOrder = ['drinks', 'snacks', 'extraVisitor'];
+
+    init();
+
+    async function init() {
+      try {
+        state.config = await loadConfig();
+        state.language = getInitialLanguage();
+        state.gym = getInitialGym();
+        state.activeTab = determineInitialTab();
+        setupLanguageSwitcher();
+        await ensurePaymentModule();
+        render();
+      } catch (error) {
+        console.error('Initialization failed', error);
+        showError('Unable to load configuration.');
+      }
+    }
+
+    async function loadConfig() {
+      const response = await fetch('config.json', { cache: 'no-cache' });
+      if (!response.ok) {
+        throw new Error('Failed to load config.json');
+      }
+      return response.json();
+    }
+
+    function getInitialLanguage() {
+      const { config } = state;
+      const params = new URLSearchParams(window.location.search);
+      const requested = params.get('lang');
+      if (requested && config.languages?.includes(requested)) {
+        return requested;
+      }
+      return config.defaultLanguage || config.languages?.[0] || 'en';
+    }
+
+    function getInitialGym() {
+      const { config } = state;
+      const params = new URLSearchParams(window.location.search);
+      const requested = params.get('gymId');
+      const gyms = config.gyms || [];
+      if (requested) {
+        const match = gyms.find(gym => gym.id === requested);
+        if (match) return match;
+      }
+      if (config.defaultGymId) {
+        const match = gyms.find(gym => gym.id === config.defaultGymId);
+        if (match) return match;
+      }
+      if (gyms.length === 0) {
+        throw new Error('No gyms defined in configuration');
+      }
+      return gyms[0];
+    }
+
+    function determineInitialTab() {
+      const availableTabs = getAvailableTabs();
+      return availableTabs[0] || 'reportIssue';
+    }
+
+    function getAvailableTabs() {
+      const tabs = [];
+      const categories = state.gym.categories || {};
+      tabsOrder.forEach(key => {
+        if (Array.isArray(categories[key]) && categories[key].length > 0) {
+          tabs.push(key);
+        }
+      });
+      tabs.push('reportIssue');
+      return tabs;
+    }
+
+    function setupLanguageSwitcher() {
+      const switcher = document.getElementById('languageSwitcher');
+      switcher.innerHTML = '';
+      const { languages = [state.language] } = state.config;
+      languages.forEach(lang => {
+        const button = document.createElement('button');
+        button.className = 'lang-btn';
+        button.dataset.lang = lang;
+        button.textContent = lang.toUpperCase();
+        if (lang === state.language) button.classList.add('active');
+        button.addEventListener('click', () => {
+          if (state.language !== lang) {
+            state.language = lang;
+            render();
+          }
+        });
+        switcher.appendChild(button);
+      });
+    }
+
+    async function ensurePaymentModule() {
+      if (state.paymentModule) return state.paymentModule;
+      try {
+        state.paymentModule = await import('https://esm.sh/@tedyno/cz-qr-payment@0.5.0');
+      } catch (error) {
+        console.error('Unable to load @tedyno/cz-qr-payment library', error);
+        state.paymentModule = null;
+      }
+      return state.paymentModule;
+    }
+
+    function render() {
+      renderHeader();
+      renderTabs();
+      renderContent();
+      updateLanguageSwitcherState();
+    }
+
+    function renderHeader() {
+      const headerTitle = document.getElementById('headerTitle');
+      const gymTitle = state.gym?.headerTitle ? getLocalizedText(state.gym.headerTitle) : null;
+      headerTitle.textContent = gymTitle || getUIText(['headerTitle']) || 'BetterGym';
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById('tabs');
+      tabsContainer.innerHTML = '';
+      const availableTabs = getAvailableTabs();
+      if (!availableTabs.includes(state.activeTab)) {
+        state.activeTab = availableTabs[0] || 'reportIssue';
+      }
+
+      availableTabs.forEach(tabKey => {
+        const button = document.createElement('button');
+        button.className = 'tab';
+        if (tabKey === state.activeTab) {
+          button.classList.add('active');
+        }
+        button.dataset.tab = tabKey;
+        button.textContent = getUIText(['tabs', tabKey]) || tabKey;
+        button.addEventListener('click', () => {
+          if (state.activeTab !== tabKey) {
+            state.activeTab = tabKey;
+            render();
+          }
+        });
+        tabsContainer.appendChild(button);
+      });
+    }
+
+    function renderContent() {
+      const contentRoot = document.getElementById('contentRoot');
+      contentRoot.innerHTML = '';
+      const content = document.createElement('div');
+      content.className = 'content active';
+
+      if (state.activeTab === 'reportIssue') {
+        buildReportContent(content);
+      } else {
+        buildProductsContent(content, state.activeTab);
+      }
+
+      contentRoot.appendChild(content);
+    }
+
+    function buildProductsContent(container, categoryKey) {
+      const products = (state.gym.categories || {})[categoryKey] || [];
+      if (!products.length) {
+        container.textContent = getUIText(['messages', 'noProducts']) || 'No products available.';
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'products-grid';
+
+      products.forEach(product => {
+        grid.appendChild(createProductCard(product));
+      });
+
+      container.appendChild(grid);
+    }
+
+    function createProductCard(product) {
+      const container = document.createElement('div');
+      container.className = 'card-flip-container';
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      const front = document.createElement('div');
+      front.className = 'card-front';
+
+      if (product.image) {
+        const icon = document.createElement('div');
+        icon.className = 'product-icon';
+        const img = document.createElement('img');
+        img.src = product.image;
+        img.alt = getLocalizedText(product.name);
+        icon.appendChild(img);
+        front.appendChild(icon);
+      } else if (product.icon) {
+        const icon = document.createElement('div');
+        icon.className = 'service-icon';
+        icon.textContent = product.icon;
+        front.appendChild(icon);
+      }
+
+      const nameEl = document.createElement('h3');
+      nameEl.className = 'product-name';
+      nameEl.textContent = getLocalizedText(product.name);
+      front.appendChild(nameEl);
+
+      if (product.description) {
+        const descEl = document.createElement('p');
+        descEl.className = 'product-description';
+        descEl.textContent = getLocalizedText(product.description);
+        front.appendChild(descEl);
+      }
+
+      const priceEl = document.createElement('p');
+      priceEl.className = 'product-price';
+      priceEl.textContent = formatPrice(product.price, state.gym.bankAccount?.currency);
+      front.appendChild(priceEl);
+
+      const back = document.createElement('div');
+      back.className = 'card-back';
+
+      const qrContainer = document.createElement('div');
+      qrContainer.className = 'card-qr-container';
+
+      const qrTitle = document.createElement('h3');
+      qrTitle.className = 'card-qr-title';
+      qrTitle.textContent = getUIText(['payments', 'scanToPay']) || 'Scan to pay';
+      qrContainer.appendChild(qrTitle);
+
+      const qrCodeWrapper = document.createElement('div');
+      qrCodeWrapper.className = 'card-qr-code';
+      const canvas = document.createElement('canvas');
+      qrCodeWrapper.appendChild(canvas);
+      qrContainer.appendChild(qrCodeWrapper);
+
+      const qrPrice = document.createElement('p');
+      qrPrice.className = 'card-qr-price';
+      qrPrice.textContent = formatPrice(product.price, state.gym.bankAccount?.currency);
+      qrContainer.appendChild(qrPrice);
+
+      back.appendChild(qrContainer);
+
+      card.appendChild(front);
+      card.appendChild(back);
+      container.appendChild(card);
+
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+
+      generateProductQRCode(canvas, product);
+
+      return container;
+    }
+
+    function buildReportContent(container) {
+      const report = state.gym.report || {};
+      const issues = report.issues || [];
+      const standardIssues = issues.filter(issue => issue.type !== 'other');
+      const otherIssue = issues.find(issue => issue.type === 'other');
+
+      const reportContainer = document.createElement('div');
+      reportContainer.className = 'report-issue-container report-container';
+
+      const title = document.createElement('h2');
+      title.className = 'report-title';
+      title.textContent = getUIText(['report', 'title']) || 'Please select what\'s wrong:';
+      reportContainer.appendChild(title);
+
+      const form = document.createElement('form');
+      form.id = 'reportForm';
+      form.className = 'report-form';
+
+      const issueOptions = document.createElement('div');
+      issueOptions.className = 'issue-options';
+
+      standardIssues.forEach(issue => {
+        const block = document.createElement('div');
+        block.className = 'issue-block';
+        block.dataset.issue = 'standard';
+
+        const label = document.createElement('label');
+        label.className = 'issue-option';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'issue';
+        checkbox.value = issue.id;
+        checkbox.className = 'issue-checkbox';
+
+        const content = document.createElement('div');
+        content.className = 'issue-option-content';
+
+        const icon = document.createElement('span');
+        icon.className = 'issue-icon';
+        icon.textContent = issue.icon || '•';
+
+        const text = document.createElement('span');
+        text.className = 'issue-text';
+        text.textContent = getLocalizedText(issue.label);
+
+        content.append(icon, text);
+        label.append(checkbox, content);
+        block.appendChild(label);
+        issueOptions.appendChild(block);
+      });
+
+      let otherIssueBlockWrapper;
+      if (otherIssue) {
+        otherIssueBlockWrapper = document.createElement('div');
+        otherIssueBlockWrapper.className = 'issue-block';
+        otherIssueBlockWrapper.dataset.issue = 'other';
+        otherIssueBlockWrapper.id = 'otherIssueBlockWrapper';
+
+        const label = document.createElement('label');
+        label.className = 'issue-option';
+        label.id = 'otherIssueBlock';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'issue';
+        checkbox.value = otherIssue.id;
+        checkbox.className = 'issue-checkbox';
+        checkbox.id = 'otherIssue';
+
+        const content = document.createElement('div');
+        content.className = 'issue-option-content';
+
+        const icon = document.createElement('span');
+        icon.className = 'issue-icon';
+        icon.textContent = otherIssue.icon || '💬';
+
+        const text = document.createElement('span');
+        text.className = 'issue-text';
+        text.textContent = getLocalizedText(otherIssue.label);
+
+        content.append(icon, text);
+        label.append(checkbox, content);
+        otherIssueBlockWrapper.appendChild(label);
+        issueOptions.appendChild(otherIssueBlockWrapper);
+      }
+
+      form.appendChild(issueOptions);
+
+      let instructions;
+      if (otherIssue) {
+        instructions = document.createElement('div');
+        instructions.className = 'other-issue-instructions';
+        instructions.id = 'otherIssueInstructions';
+
+        const instructionContent = document.createElement('div');
+        instructionContent.className = 'other-issue-content';
+
+        const instructionTitle = document.createElement('h3');
+        instructionTitle.className = 'other-issue-title';
+        instructionTitle.textContent = getLocalizedText(otherIssue.instructions?.title) || '';
+
+        const instructionText = document.createElement('p');
+        instructionText.className = 'other-issue-text';
+        instructionText.textContent = getLocalizedText(otherIssue.instructions?.body) || getDefaultOtherIssueInstructions();
+
+        const instructionQr = document.createElement('div');
+        instructionQr.className = 'other-issue-qr';
+        const instructionImg = document.createElement('img');
+        instructionImg.src = otherIssue.instructions?.qrImage || report.qrImage || '';
+        instructionImg.alt = 'QR code';
+        instructionQr.appendChild(instructionImg);
+
+        instructionContent.append(instructionTitle, instructionText, instructionQr);
+        instructions.appendChild(instructionContent);
+        form.appendChild(instructions);
+      }
+
+      const submitButton = document.createElement('button');
+      submitButton.type = 'submit';
+      submitButton.className = 'btn btn-primary report-submit';
+      submitButton.dataset.i18n = 'report.submit';
+      submitButton.textContent = getUIText(['report', 'submit']) || 'Submit Report';
+      form.appendChild(submitButton);
+
+      const reportFooter = document.createElement('div');
+      reportFooter.className = 'report-footer';
+      const backButton = document.createElement('button');
+      backButton.type = 'button';
+      backButton.className = 'report-back';
+      backButton.dataset.i18n = 'report.back';
+      backButton.textContent = getUIText(['report', 'back']) || 'Back';
+      reportFooter.appendChild(backButton);
+      form.appendChild(reportFooter);
+
+      const successBox = document.createElement('div');
+      successBox.className = 'report-success';
+      successBox.id = 'reportSuccess';
+      const successIcon = document.createElement('div');
+      successIcon.className = 'success-icon';
+      successIcon.textContent = state.config.uiText?.reportSuccessIcon || '✓';
+      const successText = document.createElement('p');
+      successText.dataset.i18n = 'report.success';
+      successText.textContent = getUIText(['report', 'success']) || 'Thank you!';
+      successBox.append(successIcon, successText);
+
+      reportContainer.appendChild(form);
+      reportContainer.appendChild(successBox);
+      container.appendChild(reportContainer);
+
+      setupReportForm({
+        reportContainer,
+        form,
+        standardBlocks: Array.from(issueOptions.querySelectorAll('.issue-block[data-issue="standard"]')),
+        otherIssueCheckbox: document.getElementById('otherIssue'),
+        otherIssueBlockWrapper,
+        instructions,
+        submitButton,
+        backButton,
+        successBox,
+      });
+    }
+
+    function setupReportForm({
+      reportContainer,
+      form,
+      standardBlocks,
+      otherIssueCheckbox,
+      otherIssueBlockWrapper,
+      instructions,
+      submitButton,
+      backButton,
+      successBox,
+    }) {
+      if (!form) return;
+
+      const issueOptionsContainer = form.querySelector('.issue-options');
+      const reportFooter = form.querySelector('.report-footer');
+      let submitting = false;
+
+      const setSubmitState = (isSubmitting) => {
+        if (!submitButton) return;
+        submitButton.disabled = isSubmitting;
+        submitButton.textContent = isSubmitting
+          ? getUIText(['report', 'submitting']) || 'Submitting...'
+          : getUIText(['report', 'submit']) || 'Submit Report';
+      };
+
+      const hideOtherMode = () => {
+        reportContainer.classList.remove('show-other');
+        issueOptionsContainer && (issueOptionsContainer.style.display = 'grid');
+        otherIssueBlockWrapper && otherIssueBlockWrapper.classList.remove('hidden');
+        instructions && (instructions.style.display = 'none');
+        submitButton && (submitButton.style.display = 'block');
+        reportFooter && (reportFooter.style.display = 'none');
+        standardBlocks?.forEach(block => {
+          block.classList.remove('hidden');
+          const checkbox = block.querySelector('input[type="checkbox"]');
+          if (checkbox) checkbox.checked = false;
+        });
+        if (otherIssueCheckbox) otherIssueCheckbox.checked = false;
+      };
+
+      hideOtherMode();
+
+      const showOtherMode = () => {
+        reportContainer.classList.add('show-other');
+        issueOptionsContainer && (issueOptionsContainer.style.display = 'none');
+        standardBlocks?.forEach(block => block.classList.add('hidden'));
+        otherIssueBlockWrapper && otherIssueBlockWrapper.classList.add('hidden');
+        instructions && (instructions.style.display = 'block');
+        submitButton && (submitButton.style.display = 'none');
+        reportFooter && (reportFooter.style.display = 'flex');
+      };
+
+      otherIssueCheckbox?.addEventListener('change', (event) => {
+        if (event.target.checked) {
+          showOtherMode();
+        } else {
+          hideOtherMode();
+        }
+      });
+
+      backButton?.addEventListener('click', () => {
+        hideOtherMode();
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (submitting) return;
+
+        const selected = Array.from(form.querySelectorAll('input[name="issue"]:checked'))
+          .map(input => input.value);
+
+        if (selected.length === 0) {
+          alert(getUIText(['messages', 'selectIssue']) || 'Please select at least one issue.');
+          return;
+        }
+
+        submitting = true;
+        setSubmitState(true);
+
+        const payload = {
+          gymId: state.gym.id,
+          issues: selected,
+          language: state.language,
+          timestamp: new Date().toISOString(),
+        };
+
+        try {
+          const response = await fetch(state.gym.report?.webhook || state.config.reportWebhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error('Webhook responded with error');
+          }
+
+          successBox?.classList.add('visible');
+          form.style.display = 'none';
+
+          setTimeout(() => {
+            form.reset();
+            form.style.display = 'flex';
+            successBox?.classList.remove('visible');
+            submitting = false;
+            setSubmitState(false);
+            hideOtherMode();
+          }, 3000);
+        } catch (error) {
+          console.error('Report submission failed', error);
+          alert(getUIText(['messages', 'submissionError']) || 'Failed to submit report. Please try again.');
+          submitting = false;
+          setSubmitState(false);
+        }
+      });
+    }
+
+    function generateProductQRCode(canvas, product) {
+      if (!window.QRCode) {
+        console.error('QR code library not available');
+        return;
+      }
+      const payload = buildPaymentPayload(product);
+      if (!payload) {
+        canvas.replaceWith(document.createTextNode(getUIText(['payments', 'qrUnavailable']) || 'QR unavailable'));
+        return;
+      }
+      window.QRCode.toCanvas(canvas, payload, {
+        width: 220,
+        margin: 2,
+        color: {
+          dark: '#000000',
+          light: '#FFFFFF'
+        }
+      }, (error) => {
+        if (error) {
+          console.error('QR code render failed', error);
+          canvas.replaceWith(document.createTextNode(getUIText(['payments', 'qrUnavailable']) || 'QR unavailable'));
+        }
+      });
+    }
+
+    function buildPaymentPayload(product) {
+      const bank = state.gym.bankAccount || {};
+      const amount = Number(product.price);
+      if (!amount || !(bank.iban || (bank.accountNumber && bank.bankCode))) {
+        return null;
+      }
+
+      const messageParts = [];
+      if (bank.messagePrefix) messageParts.push(getLocalizedText(bank.messagePrefix));
+      messageParts.push(getLocalizedText(product.name));
+      const message = messageParts.filter(Boolean).join(' - ').slice(0, 60);
+
+      const options = {
+        iban: bank.iban,
+        accountNumber: bank.accountNumber,
+        bankCode: bank.bankCode,
+        amount,
+        currency: bank.currency || 'CZK',
+        message,
+      };
+
+      const mod = state.paymentModule;
+      if (!mod) return null;
+
+      try {
+        if (typeof mod.createPaymentPayload === 'function') {
+          return mod.createPaymentPayload(options);
+        }
+        if (typeof mod.generatePaymentPayload === 'function') {
+          return mod.generatePaymentPayload(options);
+        }
+        if (typeof mod.default === 'function') {
+          return mod.default(options);
+        }
+      } catch (error) {
+        console.error('Failed to generate CZ payment payload', error);
+      }
+      return null;
+    }
+
+    function getDefaultOtherIssueInstructions() {
+      const defaults = {
+        en: 'Scan the code and share details via email. Please attach pictures if possible. Thank you!',
+        cs: 'Naskenujte kód a pošlete nám podrobnosti e-mailem. Pokud je to možné, přiložte prosím fotografie. Děkujeme!'
+      };
+      const lang = state.language || state.config?.defaultLanguage || 'en';
+      return defaults[lang] || defaults[state.config?.defaultLanguage] || defaults.en;
+    }
+
+    function updateLanguageSwitcherState() {
+      const switcher = document.getElementById('languageSwitcher');
+      Array.from(switcher.querySelectorAll('.lang-btn')).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.language);
+      });
+    }
+
+    function getUIText(path) {
+      const text = getNested(state.config.uiText, path);
+      return getLocalizedText(text);
+    }
+
+    function getLocalizedText(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return obj[state.language] || obj[state.config.defaultLanguage || 'en'] || Object.values(obj)[0] || '';
+    }
+
+    function getNested(obj, path) {
+      if (!obj) return undefined;
+      if (typeof path === 'string') path = [path];
+      return path.reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+    }
+
+    function formatPrice(amount, currency = 'CZK') {
+      const value = Number(amount) || 0;
+      try {
+        return new Intl.NumberFormat(state.language, { style: 'currency', currency }).format(value);
+      } catch (_) {
+        return `${value.toFixed(2)} ${currency}`;
+      }
+    }
+
+    function showError(message) {
+      const contentRoot = document.getElementById('contentRoot');
+      contentRoot.innerHTML = `<div class="content active">${message}</div>`;
+    }
+  </script>
+</body>
+</html>
+

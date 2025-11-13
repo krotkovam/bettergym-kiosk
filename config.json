@@ -1,0 +1,346 @@
+{
+  "defaultGymId": "beroun",
+  "defaultLanguage": "en",
+  "languages": ["en", "cs"],
+  "reportWebhook": "https://bettergym.app.n8n.cloud/webhook/76db20ef-1fa5-4624-88d8-891be7c7dba5",
+  "uiText": {
+    "headerTitle": {
+      "en": "Self-service kiosk",
+      "cs": "Samoobslužný kiosk"
+    },
+    "tabs": {
+      "drinks": {
+        "en": "Drinks",
+        "cs": "Nápoje"
+      },
+      "snacks": {
+        "en": "Snacks",
+        "cs": "Svačiny"
+      },
+      "extraVisitor": {
+        "en": "Extra Visitor",
+        "cs": "Extra návštěvník"
+      },
+      "reportIssue": {
+        "en": "Report Issue",
+        "cs": "Nahlásit problém"
+      }
+    },
+    "report": {
+      "title": {
+        "en": "Please select what's wrong:",
+        "cs": "Vyberte, co je špatně:"
+      },
+      "submit": {
+        "en": "Submit Report",
+        "cs": "Odeslat hlášení"
+      },
+      "success": {
+        "en": "Thank you! Your report has been submitted.",
+        "cs": "Děkujeme! Vaše hlášení bylo odesláno."
+      },
+      "back": {
+        "en": "Back",
+        "cs": "Zpět"
+      },
+      "submitting": {
+        "en": "Submitting...",
+        "cs": "Odesíláme..."
+      }
+    },
+    "payments": {
+      "scanToPay": {
+        "en": "Scan to pay",
+        "cs": "Naskenujte pro platbu"
+      },
+      "qrUnavailable": {
+        "en": "QR unavailable",
+        "cs": "QR není k dispozici"
+      }
+    },
+    "messages": {
+      "noProducts": {
+        "en": "No products available for this gym.",
+        "cs": "Pro tuto pobočku nejsou k dispozici žádné produkty."
+      },
+      "selectIssue": {
+        "en": "Please select at least one issue.",
+        "cs": "Vyberte prosím alespoň jeden problém."
+      },
+      "submissionError": {
+        "en": "Failed to submit report. Please try again.",
+        "cs": "Nepodařilo se odeslat hlášení. Zkuste to prosím znovu."
+      }
+    },
+    "reportSuccessIcon": "✓"
+  },
+  "gyms": [
+    {
+      "id": "beroun",
+      "name": {
+        "en": "Beroun",
+        "cs": "Beroun"
+      },
+      "headerTitle": {
+        "en": "Self-service kiosk | Beroun",
+        "cs": "Samoobslužný kiosk | Beroun"
+      },
+      "bankAccount": {
+        "iban": "CZ6508000000001234567899",
+        "accountNumber": "1234567899",
+        "bankCode": "0800",
+        "currency": "CZK",
+        "messagePrefix": {
+          "en": "BetterGym Beroun",
+          "cs": "BetterGym Beroun"
+        }
+      },
+      "report": {
+        "qrImage": "Images/qrreport.png",
+        "issues": [
+          {
+            "id": "clean",
+            "icon": "🧽",
+            "type": "standard",
+            "label": {
+              "en": "The gym isn't clean",
+              "cs": "Posilovna není čistá"
+            }
+          },
+          {
+            "id": "equipment",
+            "icon": "🏋️",
+            "type": "standard",
+            "label": {
+              "en": "Problem with fitness equipment",
+              "cs": "Problém s fitness vybavením"
+            }
+          },
+          {
+            "id": "supplies",
+            "icon": "💧",
+            "type": "standard",
+            "label": {
+              "en": "No water or snacks available",
+              "cs": "Není k dispozici voda nebo svačiny"
+            }
+          },
+          {
+            "id": "hygiene",
+            "icon": "🧴",
+            "type": "standard",
+            "label": {
+              "en": "Missing hygiene accessories",
+              "cs": "Chybí hygienické doplňky"
+            }
+          },
+          {
+            "id": "other",
+            "icon": "💬",
+            "type": "other",
+            "label": {
+              "en": "Other issue",
+              "cs": "Jiný problém"
+            },
+            "instructions": {
+              "title": {
+                "en": "Please share with us details of the issue",
+                "cs": "Sdílejte s námi podrobnosti o problému"
+              },
+              "body": {
+                "en": "Scan the code and share details via email. Please attach pictures if possible. Thank you!",
+                "cs": "Naskenujte kód a pošlete nám podrobnosti e-mailem. Pokud je to možné, přiložte prosím fotografie. Děkujeme!"
+              },
+              "qrImage": "Images/qrreport.png"
+            }
+          }
+        ]
+      },
+      "categories": {
+        "drinks": [
+          {
+            "id": "acqua-panna-0-5",
+            "name": {
+              "en": "Acqua Panna 0.5L",
+              "cs": "Acqua Panna 0,5 l"
+            },
+            "description": {
+              "en": "Premium natural spring water",
+              "cs": "Prémiová pramenitá voda"
+            },
+            "price": 60,
+            "image": "Images/acquapanna.png"
+          },
+          {
+            "id": "san-pellegrino-0-5",
+            "name": {
+              "en": "San Pellegrino 0.5L",
+              "cs": "San Pellegrino 0,5 l"
+            },
+            "description": {
+              "en": "Sparkling natural mineral water",
+              "cs": "Perlivá minerální voda"
+            },
+            "price": 60,
+            "image": "Images/sanpellegrino.png"
+          },
+          {
+            "id": "aktin-electrolyte",
+            "name": {
+              "en": "Aktin Electrolyte",
+              "cs": "Aktin Elektrolyt"
+            },
+            "description": {
+              "en": "Electrolyte drink mix",
+              "cs": "Elektrolytický nápoj"
+            },
+            "price": 120,
+            "image": "Images/electrolyte.webp"
+          }
+        ],
+        "extraVisitor": [
+          {
+            "id": "extra-visitor",
+            "icon": "👥",
+            "name": {
+              "en": "Extra Visitor",
+              "cs": "Extra návštěvník"
+            },
+            "description": {
+              "en": "Add an additional guest to your session",
+              "cs": "Přidejte dalšího hosta do své lekce"
+            },
+            "price": 350
+          }
+        ]
+      }
+    },
+    {
+      "id": "holesovice",
+      "name": {
+        "en": "Holešovice",
+        "cs": "Holešovice"
+      },
+      "headerTitle": {
+        "en": "Self-service kiosk | Holešovice",
+        "cs": "Samoobslužný kiosk | Holešovice"
+      },
+      "bankAccount": {
+        "iban": "CZ2701000000009876543211",
+        "accountNumber": "9876543211",
+        "bankCode": "0100",
+        "currency": "CZK",
+        "messagePrefix": {
+          "en": "BetterGym Holešovice",
+          "cs": "BetterGym Holešovice"
+        }
+      },
+      "report": {
+        "qrImage": "Images/qrreport.png",
+        "issues": [
+          {
+            "id": "clean",
+            "icon": "🧽",
+            "type": "standard",
+            "label": {
+              "en": "The gym isn't clean",
+              "cs": "Posilovna není čistá"
+            }
+          },
+          {
+            "id": "equipment",
+            "icon": "🏋️",
+            "type": "standard",
+            "label": {
+              "en": "Problem with fitness equipment",
+              "cs": "Problém s fitness vybavením"
+            }
+          },
+          {
+            "id": "supplies",
+            "icon": "💧",
+            "type": "standard",
+            "label": {
+              "en": "No water or snacks available",
+              "cs": "Není k dispozici voda nebo svačiny"
+            }
+          },
+          {
+            "id": "hygiene",
+            "icon": "🧴",
+            "type": "standard",
+            "label": {
+              "en": "Missing hygiene accessories",
+              "cs": "Chybí hygienické doplňky"
+            }
+          },
+          {
+            "id": "other",
+            "icon": "💬",
+            "type": "other",
+            "label": {
+              "en": "Other issue",
+              "cs": "Jiný problém"
+            },
+            "instructions": {
+              "title": {
+                "en": "Please share with us details of the issue",
+                "cs": "Sdílejte s námi podrobnosti o problému"
+              },
+              "body": {
+                "en": "Scan the code and share details via email. Please attach pictures if possible. Thank you!",
+                "cs": "Naskenujte kód a pošlete nám podrobnosti e-mailem. Pokud je to možné, přiložte prosím fotografie. Děkujeme!"
+              },
+              "qrImage": "Images/qrreport.png"
+            }
+          }
+        ]
+      },
+      "categories": {
+        "drinks": [
+          {
+            "id": "holesovice-water",
+            "name": {
+              "en": "Filtered Water",
+              "cs": "Filtrovaná voda"
+            },
+            "description": {
+              "en": "Still filtered water",
+              "cs": "Neperlivá filtrovaná voda"
+            },
+            "price": 40,
+            "image": "Images/acquapanna.png"
+          },
+          {
+            "id": "holesovice-electrolyte",
+            "name": {
+              "en": "Electrolyte Shot",
+              "cs": "Elektrolytický shot"
+            },
+            "description": {
+              "en": "Shot for instant hydration",
+              "cs": "Shot pro rychlé doplnění hydratace"
+            },
+            "price": 90,
+            "image": "Images/electrolyte.webp"
+          }
+        ],
+        "extraVisitor": [
+          {
+            "id": "extra-visitor-hole",
+            "icon": "👥",
+            "name": {
+              "en": "Extra Visitor",
+              "cs": "Extra návštěvník"
+            },
+            "description": {
+              "en": "Bring a friend to your session",
+              "cs": "Vezměte kamaráda na tréning"
+            },
+            "price": 390
+          }
+        ]
+      }
+    }
+  ]
+}
